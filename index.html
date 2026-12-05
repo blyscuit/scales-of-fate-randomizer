@@ -121,11 +121,22 @@ html[lang=th] .txt p{line-height:1.3}html[lang=th] .rt{line-height:1.65}
 #lang #aboutBtn{min-width:0;padding:0;width:max(30px,3.6vh);height:max(30px,3.6vh);display:flex;align-items:center;justify-content:center;border:1px solid var(--gold);color:var(--gold);font:italic 700 clamp(15px,2.2vh,20px) Georgia,serif}
 #lang #aboutBtn span{font-family:Georgia,serif!important}#sheet .body .about{align-self:flex-start}
 .tok.ve,.syms .tok.ve{background:#e2ddd0;color:#b8923f;border:.35cqw solid #8f9a93;--cut:#e2ddd0}
+.opt{display:flex;gap:.7em;align-items:center;justify-content:center;text-align:left;margin:0 0 3vh;font-family:Georgia,serif;font-size:clamp(14px,2vh,19px);cursor:pointer}
+.opt input{width:1.3em;height:1.3em;flex:none;margin:0;accent-color:var(--gold);cursor:pointer}.opt a{color:var(--gold)}
+#ng{position:relative;display:flex;align-items:center;gap:8px;pointer-events:none}
+#ccPill{position:absolute;right:calc(100% + 8px);pointer-events:auto;white-space:nowrap;font:700 clamp(11px,1.6vh,16px) 'Cinzel',serif;letter-spacing:.06em;color:var(--gold);border:1px solid var(--gold);background:#0006;border-radius:999px;padding:.5em .8em}
+#ccPill[hidden]{display:none}.txt p.long{font-size:clamp(16px,2.9vh,34px)}
+.bk .ks{font:700 6cqw 'Cinzel',serif;letter-spacing:.2em;font-style:normal;color:#c29d58;margin-top:2cqw}
+.age{padding-top:calc(max(30px,3.6vh) + 2.6vh + env(safe-area-inset-top,0px));grid-template-rows:18% 1fr 18%}.txt p{font-size:clamp(18px,3.8vh,46px)}.txt p.long{font-size:clamp(15px,2.6vh,30px)}
+@media (min-width:901px) and (max-width:1200px){.gpt{min-width:7vh;padding:0 .5vh}}
+@media (max-width:900px){#ng{order:2}#ccPill{position:static;padding:.4em .5em}#bar .btn{padding-left:3.5vw;padding-right:3.5vw;letter-spacing:.08em}}
+.scrim{visibility:hidden;transition:opacity .35s,visibility 0s .35s}.scrim.on{visibility:visible;transition:opacity .35s}
+.scrim:not(.on) *{pointer-events:none}
 </style></head><body>
 <div id="lang" role="group" aria-label="Language"><button id="langBtn" type="button">EN</button><button id="aboutBtn" type="button" aria-label="About"><span>i</span></button></div>
 <main id="ages" aria-label="Age setup"></main>
-<div id="bar"><div id="gpt" role="group" aria-label="God powers"></div><button class="btn" id="newBtn">New Game</button><div id="rg"><button class="btn ghost" id="rulesBtn">Rules</button><button class="btn ghost" id="guideBtn">Guide</button></div></div>
-<div class="scrim" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="box"><h2 id="dt">Start a new game?</h2><p>This reshuffles all three ages and flips every card back over.</p><div class="row"><button class="btn ghost" id="no">Cancel</button><button class="btn" id="yes">Confirm</button></div></div></div>
+<div id="bar"><div id="gpt" role="group" aria-label="God powers"></div><div id="ng"><span id="ccPill" title="Community Cards Vol. 1" hidden>CCv1</span><button class="btn" id="newBtn">New Game</button></div><div id="rg"><button class="btn ghost" id="rulesBtn">Rules</button><button class="btn ghost" id="guideBtn">Guide</button></div></div>
+<div class="scrim" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="box"><h2 id="dt">Start a new game?</h2><p>This reshuffles all three ages and flips every card back over.</p><label class="opt"><input type="checkbox" id="cc"><span>Scales of Fate: Community Cards Vol. 1</span></label><div class="row"><button class="btn ghost" id="no">Cancel</button><button class="btn" id="yes">Confirm</button></div></div></div>
 <div id="gp" role="dialog" aria-label="God powers"></div>
 <div class="scrim" id="gscrim"></div>
 <section id="sheet" aria-label="Guide"><header><h2 id="stitle">GUIDE</h2><button class="btn" id="gclose">Close</button></header><div class="body" id="gbody"></div></section>
@@ -167,16 +178,18 @@ const T={en:{title:'Scales of Fate — Age Setup',nw:'New Game',rules:'Rules',gu
 th:{title:'Scales of Fate — ตั้งค่าแต่ละยุค',nw:'เกมใหม่',rules:'กติกา',guide:'คู่มือ',close:'ปิด',cancel:'ยกเลิก',ok:'ยืนยัน',ndt:'เริ่มเกมใหม่หรือไม่?',ndp:'การเริ่มใหม่จะสุ่มทั้งสามยุคใหม่ และพลิกการ์ดทุกใบกลับด้านหลัง',hint:'แตะเพื่อพลิก',stR:'กติกา',stG:'คู่มือ',gnote:'หมายเหตุ: ภาพคู่มือเป็นภาษาอังกฤษตามต้นฉบับ',age:a=>'ยุคที่ '+(a+1),flip:a=>`การ์ดยุคที่ ${a+1} — คลิกเพื่อพลิก`,back:a=>`ด้านหลังการ์ดยุคที่ ${a+1}`,tile:'แผ่น',rtile:'แผ่นสีแดง',gps:'พลังเทพ',lang:'ภาษา'}};
 const CTH=[[['ผู้ถูกลืม','ครึ่งเทพที่อยู่นอกเกม'],['ผู้ตื่นรู้','ครึ่งเทพที่มีชื่อเสียง 8 ถึง 10'],['ผู้ตกต่ำ','ครึ่งเทพที่มีชื่อเสียง 4 ถึง 6']],[['ผู้สูงส่ง','ครึ่งเทพที่มีชื่อเสียงเกิน 10'],['ผู้ไร้ตัวตน','ครึ่งเทพที่มีชื่อเสียง 7'],['ผู้ท้าทาย','ครึ่งเทพที่อยู่บนแผ่นแอ็คชันที่ไฮไลต์']],[['ผู้รู้แจ้ง','ครึ่งเทพที่แตะแผ่นโบนัส'],['ผู้ได้รับพร','ครึ่งเทพที่อยู่บนแผ่นแอ็คชันที่ไฮไลต์'],['ผู้ถูกทอดทิ้ง','ครึ่งเทพที่อยู่ในห้วงเหวลึก']]];
 const ROMAN=['I','II','III'];
+const KSC=[[{"n": "The Augur", "t": "Draws 2 Demis from your opponent’s unused deck to view privately.", "red": 3, "img": "KS0", "ks": 1}, {"n": "The Balanced", "t": "Demis with an even number of renowns.", "red": 7, "img": "KS1", "ks": 1}], [{"n": "The Hermit", "t": "Demis that do not share a renown space.", "red": 6, "img": "KS2", "ks": 1}, {"n": "The Chaotic", "t": "Demis with the highest and lowest renowns.", "red": 9, "img": "KS3", "ks": 1}], [{"n": "The Servants", "t": "Demis touching a quest affected by a Hadrian servant.", "red": 1, "img": "KS4", "ks": 1}, {"n": "The Pact", "t": "Demis that share a renown space.", "red": 4, "img": "KS5", "ks": 1}]],KSTH=[[["ผู้หยั่งรู้", "จั่วครึ่งเทพ 2 ใบจากกองที่ไม่ได้ใช้ของคู่ต่อสู้ มาดูเป็นความลับ"], ["ผู้สมดุล", "ครึ่งเทพที่มีชื่อเสียงเป็นเลขคู่"]], [["ผู้สันโดษ", "ครึ่งเทพที่ไม่ได้อยู่ช่องชื่อเสียงเดียวกับตัวอื่น"], ["ผู้โกลาหล", "ครึ่งเทพที่มีชื่อเสียงสูงสุดและต่ำสุด"]], [["เหล่าผู้รับใช้", "ครึ่งเทพที่แตะเควสต์ซึ่งได้รับผลจากผู้รับใช้ของฮาเดรีย"], ["พันธสัญญา", "ครึ่งเทพที่อยู่ช่องชื่อเสียงเดียวกัน"]]];
 const POS=['top left','top','top right','left','center','right','bottom left','bottom','bottom right'];
 const CARDS=[
 [{n:'The Forgotten',t:'Demis out of play.',red:3,img:'485E'},{n:'The Awakened',t:'Demis at 8 to 10 Renown.',red:7,img:'9D26'},{n:'The Fallen',t:'Demis at 4 to 6 Renown.',red:1,img:'BC9B'}],
 [{n:'The Exalted',t:'Demis over 10 Renown.',red:8,img:'2510'},{n:'The Unseen',t:'Demis at 7 Renown.',red:4,img:'8EAB'},{n:'The Defiant',t:'Demis on highlighted action tokens.',red:6,img:'C122'}],
 [{n:'The Enlightened',t:'Demis touching the bonus tile.',red:5,img:'5F26'},{n:'The Blessed',t:'Demis on highlighted action tokens.',red:9,img:'92C9'},{n:'The Forsaken',t:'Demis in the Abyss.',red:2,img:'DE74'}]];
+KSC.forEach((l,a)=>{CARDS[a].push(...l);CTH[a].push(...KSTH[a])});
 const TOKENS=[['Scorpion','Feathers','Hadria','Abyss','Smite'],['Scorpion','Feathers','Hadria ×2','Abyss','Smite'],['Scorpion','Feathers','Hadria ×2','Abyss','Smite ×2']];
 const TOKN=[5,6,7];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function deal(){
-  const picks=[0,1,2].map(()=>Math.random()*3|0);
+function deal(cc=false){
+  const picks=[0,1,2].map(a=>Math.random()*(cc?CARDS[a].length:3)|0);
   const reds=shuf(['rg3','rgm','rv3','rvm']);
   const tan=shuf(['g1','g2','gm','gm','v1','v2','vm','vm']).map((k,i)=>({k,id:i,up:false}));
   tan[Math.random()*8|0].up=true;
@@ -188,7 +201,7 @@ function deal(){
     b[r]={k:reds[a],red:true};
     boards.push({cells:b.slice(),red:r,from:prev});prev=r;b=b.slice();
   }
-  return{picks,boards};
+  return{picks,boards,cc};
 }
 let G,flipped=[false,false,false];
 try{const s=JSON.parse(localStorage.getItem('sof-setup')||'null');if(s&&s.G&&s.G.boards&&s.G.boards.length===3){G=s.G;flipped=s.f||flipped}}catch(e){}
@@ -199,6 +212,7 @@ const TOK={'485E':{ab:'B5',sc:'B3',fe:'E2',h1:'E4',s1:'B1'},'9D26':{ab:'E4',sc:'
 const MOD={'2510':[1,2],'485E':[2,1],'5F26':[2,2],'8EAB':[1,2],'92C9':[2,2],'9D26':[2,1],'BC9B':[2,1],'C122':[1,2],'DE74':[2,2]};
 const VAL={g1:'+1',g2:'+2',gm:'−1',v1:'+1',v2:'+2',vm:'−1',rg3:'+3',rgm:'−2',rv3:'+3',rvm:'−2'};
 const CLS={ab:['ab','Ab','abyss'],sc:['pe','Pe','scorpion'],fe:['ve','Ve','feather'],h1:['ha','Ha','claw'],h2:['ha','Ha','claw'],s1:['sm','Sm','smite'],s2:['sm','Sm','smite']};
+Object.assign(TOK,{"KS0": {"sc": "B1", "s1": "B3", "h1": "D1", "ab": "D5", "fe": "E2"}, "KS1": {"fe": "A2", "sc": "B5", "ab": "B1", "s1": "E2", "h1": "E4"}, "KS2": {"h1": "A4", "fe": "B1", "s1": "C2", "ab": "D3", "h2": "E2", "sc": "E4"}, "KS3": {"sc": "A2", "ab": "A4", "h1": "B1", "h2": "C4", "s1": "D3", "fe": "D5"}, "KS4": {"s1": "A4", "sc": "B1", "h1": "B3", "ab": "C2", "h2": "D3", "fe": "D5", "s2": "E4"}, "KS5": {"s1": "A2", "fe": "B5", "ab": "D1", "h1": "C4", "sc": "D5", "s2": "E2", "h2": "E4"}});Object.assign(MOD,{"KS0": [1, 2], "KS1": [2, 2], "KS2": [1, 1], "KS3": [2, 2], "KS4": [2, 1], "KS5": [1, 2]});
 function boardHTML(bd,tk){
   const at={};for(const k in tk)if(k!=='hl')at[tk[k]]=k;let h='';
   for(let r=0;r<5;r++)for(let c=0;c<5;c++){const id='ABCDE'[r]+(c+1),q=r%2===0&&c%2===0;let x='',cls=q?' slot':'';
@@ -214,12 +228,12 @@ function place(sec){
   sec.classList.add('placing')}
 function colHTML(a){
   const c=CARDS[a][G.picks[a]],bd=G.boards[a],L=T[lang],th=lang==='th'?CTH[a][G.picks[a]]:null,n=th?th[0]:c.n,q=th?th[1]:c.t,m=MOD[c.img];
-  const hd=`<small>${L.age(a)} · ${n}</small><p>${q}</p>`;
+  const ag=L.age(a)+(c.ks?' · KS':''),hd=`<small>${ag} · ${n}</small><p${q.length>45?' class="long"':''}>${q}</p>`;
   return `<section class="age${flipped[a]?' flipped':''}" data-a="${a}">
   <div class="txt top">${hd}</div>
   <div class="mid"><div class="card"><button aria-pressed="${flipped[a]}" aria-label="${L.flip(a)}"><div class="inner">
     <div class="face bk">${backArt(a)}<b>${L.age(a)}</b><div class="hint">${L.hint}</div></div>
-    <div class="face front fr"><div class="fh"><small>${L.age(a)}</small><b>${n}</b><span>${q}</span></div><div class="bd">${boardHTML(bd,TOK[c.img])}</div><div class="fm"><span>−${m[0]}</span><span>◀${ic("abyss")}▶</span><span>+${m[1]}</span></div></div></div></button></div></div>
+    <div class="face front fr"><div class="fh"><small>${ag}</small><b>${n}</b><span>${q}</span></div><div class="bd">${boardHTML(bd,TOK[c.img])}</div><div class="fm"><span>−${m[0]}</span><span>◀${ic("abyss")}▶</span><span>+${m[1]}</span></div></div></div></button></div></div>
   <div class="txt bottom">${hd}</div></section>`}
 function render(){document.getElementById('ages').innerHTML=[0,1,2].map(colHTML).join('')}
 document.getElementById('ages').addEventListener('click',e=>{
@@ -228,10 +242,10 @@ document.getElementById('ages').addEventListener('click',e=>{
   s.classList.toggle('flipped',flipped[a]);if(flipped[a])place(s);else s.classList.remove('placing');btn.setAttribute('aria-pressed',flipped[a]);save()});
 const $=id=>document.getElementById(id);
 const dlg=$('dialog'),sheet=$('sheet'),gs=$('gscrim');
-$('newBtn').onclick=()=>{dlg.classList.add('on');$('yes').focus()};
+$('newBtn').onclick=()=>{$('cc').checked=!!G.cc;dlg.classList.add('on');$('yes').focus()};
 $('no').onclick=()=>dlg.classList.remove('on');
 dlg.onclick=e=>{if(e.target===dlg)dlg.classList.remove('on')};
-$('yes').onclick=()=>{dlg.classList.remove('on');G=deal();flipped=[false,false,false];save();render();$('ages').scrollTo({left:0,top:0,behavior:'smooth'})};
+$('yes').onclick=()=>{dlg.classList.remove('on');G=deal($('cc').checked);flipped=[false,false,false];save();render();showCC();$('ages').scrollTo({left:0,top:0,behavior:'smooth'})};
 function guide(on){if(!on)sheetKind=null;sheet.classList.toggle('on',on);gs.classList.toggle('on',on)}
 $('guideBtn').onclick=()=>openSheet('guide');$('rulesBtn').onclick=()=>openSheet('rules');$('gclose').onclick=()=>guide(false);gs.onclick=()=>guide(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){gp(false);guide(false);dlg.classList.remove('on')}});
@@ -277,11 +291,12 @@ function openSheet(k){sheetKind=k;gp(false);const L=T[lang];$('stitle').textCont
   else if(k==='about')g.innerHTML=`<article class="rt about">${AB[lang].slice(1).map(p=>`<p>${p}</p>`).join('')}</article>`;
   else g.innerHTML=guideHTML();
   guide(true)}
+function showCC(){$('ccPill').hidden=!G.cc}
 function applyLang(){const L=T[lang];document.documentElement.lang=lang;document.title=L.title;
   $('newBtn').textContent=L.nw;$('rulesBtn').textContent=L.rules;$('guideBtn').textContent=L.guide;$('gclose').textContent=L.close;
   $('no').textContent=L.cancel;$('yes').textContent=L.ok;$('dt').textContent=L.ndt;dlg.querySelector('p').textContent=L.ndp;$('gpt').setAttribute('aria-label',L.gps);$('lang').setAttribute('aria-label',L.lang);
   $('langBtn').textContent=lang==='th'?'ไทย':'EN';$('langBtn').setAttribute('aria-label',lang==='th'?'ภาษาไทย แตะเพื่อเปลี่ยนเป็นภาษาอังกฤษ':'English. Switch to Thai');$('aboutBtn').setAttribute('aria-label',AB[lang][0]);
-  gp(false);renderGP();render();if(sheetKind)openSheet(sheetKind)}
+  gp(false);renderGP();render();showCC();if(sheetKind)openSheet(sheetKind)}
 $('aboutBtn').onclick=()=>openSheet('about');
 $('langBtn').addEventListener('click',()=>{lang=lang==='en'?'th':'en';try{localStorage.setItem('sof-lang',lang)}catch(x){}applyLang()});
 applyLang();
