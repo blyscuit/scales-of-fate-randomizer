@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scales of Fate — Age Setup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Sans+Thai:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#1c2d28;--bg2:#223731;--gold:#c29d58;--cream:#ebe5d6;--red:#b0282e;--line:#5b6e66;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--cream);font-family:'Cinzel',Georgia,'Times New Roman',serif;overflow:hidden}
+#ages{display:grid;grid-template-columns:repeat(3,1fr);height:100%;padding-bottom:9vh}
+.age{display:grid;grid-template-rows:17% 1fr 17%;min-width:0;padding:1vh 1.2vw;border-right:1px solid var(--line);background:linear-gradient(var(--bg2),var(--bg))}
+.age:last-child{border:0}
+.txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity .5s .35s;pointer-events:none;padding:0 1vw}
+.flipped .txt{opacity:1}
+.txt.top{transform:rotate(180deg)}
+.txt small{color:var(--gold);letter-spacing:.18em;font-size:clamp(11px,1.5vh,18px);font-weight:700;text-transform:uppercase}
+.txt p{margin:.3em 0 0;font-weight:900;font-size:clamp(22px,4.6vh,54px);line-height:1.12;text-wrap:balance}
+.mid{display:flex;justify-content:center;align-items:center;min-height:0}
+.tl{position:absolute;z-index:2;display:block}.tl.red{filter:drop-shadow(0 0 .5vh #ff3b45)}
+.card{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
+.card button{all:unset;cursor:pointer;display:block;height:100%;max-width:100%;aspect-ratio:5/7;perspective:1400px;-webkit-tap-highlight-color:transparent}
+.card button:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+.inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;container-type:size;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2.2%;overflow:hidden;box-shadow:0 1.2vh 3vh #0009}
+.face img{display:block}.face>img:first-child{width:100%;height:100%}
+.face.front{transform:rotateY(180deg)}
+.hint{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:var(--cream);font-size:clamp(11px,1.6vh,18px);letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 4px #000}
+.setup{flex:2 1 0;min-width:0;display:flex;flex-direction:column;gap:1vh;opacity:0;transition:opacity .5s .5s}
+.flipped .setup{opacity:1}
+.setup h3{margin:0;font-size:clamp(10px,1.4vh,16px);letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:30vh;aspect-ratio:1;margin-inline:auto}
+.cell{position:relative;display:flex;align-items:center;justify-content:center}
+.cell img{width:112%;height:112%;margin:-6%;position:relative;z-index:1}
+.cell.up img{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 2px #fff);z-index:3}
+.cell.red img{filter:drop-shadow(0 0 6px #ff4a52);z-index:2}
+.cell i{position:absolute;z-index:4;top:2%;left:6%;font:700 clamp(8px,1.2vh,12px)/1 'Cinzel',serif;color:#0008;font-style:normal}
+.cap{font-size:clamp(10px,1.45vh,17px);line-height:1.35;margin:0;font-family:Georgia,serif;color:var(--cream)}
+.cap b{font-family:'Cinzel',serif}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.1em;margin-right:.35em}
+.dot.r{background:var(--red)}.dot.u{background:#fff}.dot.g{background:var(--gold)}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;padding:1.4vh 2vw calc(1.4vh + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:5}
+.btn{pointer-events:auto;font:700 clamp(13px,1.9vh,20px) 'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--gold);border:0;border-radius:999px;padding:1.2vh 2.4vw;cursor:pointer;box-shadow:0 .6vh 2vh #0008}
+.btn.ghost{background:#0006;color:var(--cream);border:1px solid var(--gold)}
+.btn:hover{filter:brightness(1.1)}
+#rg{position:absolute;right:max(2vw,env(safe-area-inset-right,0px));display:flex;gap:1vw;pointer-events:auto}#gpt{position:absolute;left:max(2vw,env(safe-area-inset-left,0px));display:flex;gap:.7vw;pointer-events:auto}
+.gpt{all:unset;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent;transition:transform .15s}.gpt img{height:7.2vh;display:block;filter:drop-shadow(0 .4vh .8vh #000a)}.gpt:hover,.gpt[aria-expanded=true]{transform:translateY(-.5vh)}.gpt:focus-visible{outline:2px solid var(--gold);border-radius:8px}
+#sheet .body.rules{display:block}.tabs{display:flex;gap:.5vw;align-items:center;overflow-x:auto;padding-bottom:1.2vh;margin-bottom:2vh;border-bottom:1px solid var(--line)}
+.tabs .ch{flex:none;font-size:clamp(10px,1.4vh,14px);letter-spacing:.2em;color:var(--gold);text-transform:uppercase;padding:0 .6vw 0 1.2vw}.tabs .ch:first-child{padding-left:0}
+.tab{flex:none;font:700 clamp(12px,1.8vh,17px) 'Cinzel',serif;letter-spacing:.08em;color:var(--cream);background:#0004;border:1px solid var(--line);border-radius:999px;padding:.9vh 1.2vw;cursor:pointer}.tab.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.rt{max-width:46em;margin:0 auto;font-family:Georgia,serif;font-size:clamp(15px,2.2vh,21px);line-height:1.5}.rt h3{font-family:'Cinzel',serif;color:var(--gold);letter-spacing:.12em;margin:0 0 1.2vh}.rt h4{font-family:'Cinzel',serif;margin:1.6vh 0 .3vh;color:var(--gold);letter-spacing:.06em}.rt p{margin:0 0 1vh}.rt b{color:#fff}
+#gp{position:fixed;left:max(2vw,env(safe-area-inset-left,0px));bottom:calc(10.5vh + env(safe-area-inset-bottom,0px));width:min(440px,92vw);max-height:68vh;overflow:auto;background:var(--cream);color:#1a3631;border-radius:14px;border:2px solid var(--gold);padding:2vh 1.6vw;z-index:7;box-shadow:0 1vh 4vh #000b;opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s}
+#gp.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+
+#gp h4{margin:0 0 .2em;font-size:clamp(15px,2.2vh,22px);letter-spacing:.1em}#gp p{margin:0;font-family:Georgia,serif;font-size:clamp(13px,1.9vh,18px);line-height:1.4}
+.scrim{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .35s;z-index:8}
+.scrim.on{opacity:1;pointer-events:auto}
+#dialog{display:flex;align-items:center;justify-content:center}
+.box{background:var(--bg2);border:1px solid var(--gold);border-radius:14px;padding:4vh 3vw;max-width:min(520px,90vw);text-align:center;transform:scale(.94);transition:transform .3s}
+.on .box{transform:none}
+.box h2{margin:0 0 1.2vh;font-size:clamp(20px,3vh,32px)}
+.box p{margin:0 0 3vh;font-family:Georgia,serif;font-size:clamp(14px,2vh,20px)}
+.row{display:flex;gap:1.2vw;justify-content:center;flex-wrap:wrap}
+#sheet{position:fixed;left:0;right:0;bottom:0;height:88dvh;background:var(--bg2);border-top:2px solid var(--gold);border-radius:18px 18px 0 0;transform:translateY(105%);transition:transform .45s cubic-bezier(.3,.8,.2,1);z-index:9;display:flex;flex-direction:column;visibility:hidden}
+#sheet.on{transform:none;visibility:visible}
+#sheet header{display:flex;justify-content:space-between;align-items:center;padding:1.6vh 2vw;border-bottom:1px solid var(--line)}
+#sheet h2{margin:0;font-size:clamp(18px,3vh,30px);letter-spacing:.2em;color:var(--gold)}
+#sheet .body{flex:1;min-height:0;overflow:auto;padding:2vh 2vw calc(3vh + env(safe-area-inset-bottom,0px));display:flex;gap:2vw;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+#sheet img{height:min(70vh,780px);max-width:100%;border-radius:8px;box-shadow:0 1vh 3vh #0009}
+.comp{font-family:Georgia,serif;font-size:clamp(14px,2vh,20px);max-width:30em;line-height:1.5}
+.comp h3{font-family:'Cinzel',serif;color:var(--gold);letter-spacing:.15em;margin:0 0 1vh}
+.comp ul{margin:0;padding-left:1.2em}
+#lang{position:fixed;top:calc(1.4vh + env(safe-area-inset-top,0px));right:max(1.4vw,env(safe-area-inset-right,0px));z-index:6;display:flex;padding:.4vh;background:#0009;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--gold);border-radius:999px;box-shadow:0 .6vh 2vh #0008}
+#lang button{all:unset;cursor:pointer;font:700 clamp(12px,1.8vh,17px) 'Cinzel',serif;letter-spacing:.1em;padding:.8vh 1.3vw;border-radius:999px;color:var(--cream);transition:background .2s}
+#lang button[aria-pressed=true]{background:var(--gold);color:var(--bg)}#lang button:focus-visible{outline:2px solid var(--cream)}
+#ages .face{container-type:size}
+.bk{background:#1f3d36;border:.8cqw solid #c29d58;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ebe5d6}.bk b{font:900 11cqw/1 'Cinzel',serif;letter-spacing:.1em;text-align:center}
+.fr{background:#ebe5d6;color:#1c2d28;display:flex;flex-direction:column;padding:5cqw;gap:3cqw;align-items:center}
+.fh{text-align:center;display:flex;flex-direction:column;gap:1cqw}.fh small{font:700 3.6cqw 'Cinzel',serif;letter-spacing:.2em;color:#8a6d33;text-transform:uppercase}.fh b{font:900 7.5cqw/1 'Cinzel',serif}.fh span{font:600 4.6cqw/1.2 Georgia,serif}
+.bd{width:80%;aspect-ratio:1;flex:none;display:grid;grid-template:repeat(5,1fr)/repeat(5,1fr);gap:1.2cqw}.bc{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.tl{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:1.2cqw;font:700 5.5cqw 'Cinzel',serif;position:static}
+.tl.g{background:#1f3d36;color:#ebe5d6}.tl.v{background:#d3cdbf;color:#1c2d28;border:.4cqw solid #1c2d28}.tl.rd{box-shadow:0 0 0 1cqw #b0282e}
+.tok{width:78%;height:78%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 4.4cqw 'Cinzel',serif}
+.tok.ab,.tok.sm{background:#0b0e0f;color:#c29d58}.tok.pe{background:#1f3d36;color:#ebe5d6}.tok.ve{background:#fff;color:#1c2d28;border:.4cqw solid #1c2d28}.tok.ha{background:#b0282e;color:#fff}.tok.hl{box-shadow:0 0 0 .7cqw #ebe5d6,0 0 0 1.5cqw #8a6d33}
+.fm{width:100%;margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:#1f3d36;color:#ebe5d6;border-radius:2cqw;padding:2cqw 5cqw;font:700 5.5cqw 'Cinzel',serif}
+.gpt{display:flex;align-items:center;justify-content:center;height:7.2vh;min-width:9.5vh;padding:0 1vh;background:#0b0e0f;border:1px solid var(--gold);border-radius:1vh;color:var(--gold);font:700 clamp(12px,1.9vh,18px) 'Cinzel',serif;box-shadow:0 .4vh .8vh #000a}
+.comp .tl,.comp .tok{display:inline-flex;width:2em;height:1.5em;font:700 .8em 'Cinzel',serif;vertical-align:middle;margin-right:.5em;box-shadow:none;border-radius:6px}.comp .tok{width:1.7em;height:1.7em;border-radius:50%}.comp .tl.rd{box-shadow:0 0 0 2px #b0282e}.comp li{margin-bottom:.5em}
+html[lang=th] *{font-family:'Noto Sans Thai',sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html[lang=th] .txt p{line-height:1.3}html[lang=th] .rt{line-height:1.65}
+@media (max-width:900px){#lang button{padding:.8vh 3vw}#ages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.age{flex:0 0 100vw;scroll-snap-align:start}.btn{padding:1.2vh 5vw}}
+.ic{display:block;width:1em;height:1em;flex:none}
+.bk .art{width:78cqw;height:78cqw;margin-bottom:8cqw}
+.face.bk{border-width:3px}.bk::before{content:"";position:absolute;inset:3.5cqw;border:.35cqw solid #c29d5899;border-radius:2cqw;pointer-events:none}
+.face.fr{padding:5%;gap:2.5%;justify-content:space-between}.fr .fm{margin-top:0}.fm .ic{display:inline-block;vertical-align:middle;margin:0 1.5cqw;font-size:7cqw}
+.bd{width:100%}
+@media (max-width:900px){#ages{padding-bottom:17vh}#bar{flex-direction:column;gap:1vh;padding-top:.8vh}#gpt,#rg{position:static}#newBtn{order:2}#rg{order:2}#gp{bottom:calc(18vh + env(safe-area-inset-bottom,0px))}}
+@media (max-width:900px){#bar{flex-direction:row;flex-wrap:wrap;gap:1vh 2vw}#gpt{width:100%;justify-content:center;order:1}}
+.slot{border:.35cqw dashed #8a6d3366;border-radius:2cqw}
+.fr .tl{flex-direction:column;gap:.3cqw;border-radius:2cqw;box-shadow:0 .6cqw 1.2cqw #0006}.fr .tl>.ic{font-size:6.4cqw;color:#c29d58}
+.tl em{display:flex;align-items:center;font:900 4.6cqw/1 'Cinzel',serif;font-style:normal}.tl em .ic{font-size:3.8cqw}
+.fr .tl.rd{box-shadow:0 0 0 .9cqw #b0282e,0 .6cqw 1.6cqw #0007}
+.fr .tok .ic{font-size:8.4cqw}.tok{--cut:#0b0e0f}
+@keyframes place{0%{opacity:0;transform:translateY(-9cqw) scale(1.7) rotate(-14deg)}65%{opacity:1;transform:translateY(0) scale(.92) rotate(2deg)}100%{opacity:1;transform:none}}
+.placing .bd .bc>*{animation:place .48s cubic-bezier(.3,.7,.3,1) var(--d,0s) both}
+@media (prefers-reduced-motion:reduce){.placing .bd .bc>*{animation:none}}
+.gpt{flex-direction:column;gap:.2vh}.gpt .ic{font-size:3.4vh}.gpt span{font-size:clamp(9px,1.3vh,13px)}.gpt span:empty{display:none}.gpt[data-i="3"] .ic{font-size:5vh}
+.gc{width:min(92vw,46vw,52vh);aspect-ratio:5/7;container-type:size;background:#ebe5d6;color:#1c2d28;border-radius:3%;box-shadow:0 1vh 3vh #0009;flex:none}
+.gin{height:100%;padding:5cqw;display:flex;flex-direction:column;font-family:Georgia,serif;font-size:4.3cqw;line-height:1.35;position:relative}
+.gin::before{content:"";position:absolute;inset:2.5cqw;border:.35cqw solid #1f3d36;border-radius:2cqw;pointer-events:none}
+.gin header{display:flex;justify-content:space-between;align-items:center;background:#1f3d36;color:#c29d58;border-radius:1.5cqw;padding:2cqw 4cqw;font-size:8cqw}
+#sheet .gin header{border:0}.gin h3{margin:0;font:900 7cqw 'Cinzel',serif;letter-spacing:.15em;color:#ebe5d6}
+.gin h4{font:900 5.4cqw 'Cinzel',serif;margin:5cqw 2cqw 1.5cqw;text-transform:uppercase}.gin p{margin:0 2cqw}
+.gin ul,.gin ol{margin:1.5cqw 2cqw 0;padding-left:6cqw}.gin li{margin-bottom:2cqw}.gin ol{list-style:upper-roman}
+.gin .syms{flex:1;min-height:0;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);align-content:space-evenly;justify-items:center;text-align:center;gap:2cqw 1cqw}
+.syms li{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;margin:0;font-size:3.5cqw;line-height:1.2}.syms li:last-child{grid-column:2}
+.syms .tok{width:16cqw;height:16cqw}.syms .tok .ic{font-size:10cqw}.syms .tok.plain{background:#d3cdbf;color:#1c2d28}.syms .tok.ve{--cut:#fff}
+@media (max-width:900px){.gc{width:min(92vw,440px)}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+#lang{gap:.4vh;align-items:center}#lang button{min-width:2.4em;text-align:center}#lang #langBtn:hover{background:#fff2}
+#lang #aboutBtn{min-width:0;padding:0;width:max(30px,3.6vh);height:max(30px,3.6vh);display:flex;align-items:center;justify-content:center;border:1px solid var(--gold);color:var(--gold);font:italic 700 clamp(15px,2.2vh,20px) Georgia,serif}
+#lang #aboutBtn span{font-family:Georgia,serif!important}#sheet .body .about{align-self:flex-start}
+.tok.ve,.syms .tok.ve{background:#e2ddd0;color:#b8923f;border:.35cqw solid #8f9a93;--cut:#e2ddd0}
+</style></head><body>
+<div id="lang" role="group" aria-label="Language"><button id="langBtn" type="button">EN</button><button id="aboutBtn" type="button" aria-label="About"><span>i</span></button></div>
+<main id="ages" aria-label="Age setup"></main>
+<div id="bar"><div id="gpt" role="group" aria-label="God powers"></div><button class="btn" id="newBtn">New Game</button><div id="rg"><button class="btn ghost" id="rulesBtn">Rules</button><button class="btn ghost" id="guideBtn">Guide</button></div></div>
+<div class="scrim" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="box"><h2 id="dt">Start a new game?</h2><p>This reshuffles all three ages and flips every card back over.</p><div class="row"><button class="btn ghost" id="no">Cancel</button><button class="btn" id="yes">Confirm</button></div></div></div>
+<div id="gp" role="dialog" aria-label="God powers"></div>
+<div class="scrim" id="gscrim"></div>
+<section id="sheet" aria-label="Guide"><header><h2 id="stitle">GUIDE</h2><button class="btn" id="gclose">Close</button></header><div class="body" id="gbody"></div></section>
+<script>
+const A={};
+const ICON={
+gain:'<path d="M22 50 50 24 78 50M22 76 50 50 78 76" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+loss:'<path d="M22 24 50 50 78 24M22 50 50 76 78 50" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+scorpion:'<g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M46 62C70 66 86 52 82 34 80 22 68 18 60 24l8 8"/><path d="M34 56 20 46 14 28M46 54 42 40 48 26M28 66 14 68M32 74 22 86M46 74 50 88M56 70 70 82"/><path d="M8 20q4 10 14 6M44 18q10 0 10 12"/></g><ellipse cx="40" cy="64" rx="17" ry="12" transform="rotate(-25 40 64)" fill="currentColor"/>',
+feather:'<path d="M82 14C52 16 28 38 26 68l8-4-6 10C58 76 80 50 82 14Z" fill="currentColor"/><path d="M16 88 30 70" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+abyss:'<path d="M50 50a6 6 0 0 1 12 0 12 12 0 0 1-24 0 18 18 0 0 1 36 0 24 24 0 0 1-48 0 30 30 0 0 1 60 0 36 36 0 0 1-36 36" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>',
+smite:'<path d="M58 6 22 56h22l-8 38 42-54H54Z" fill="currentColor"/>',
+swap:'<g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 34h62M64 18l16 16-16 16M82 68H20M36 52 20 68l16 16"/></g>',
+steal:'<path d="M22 14v38a28 28 0 0 0 56 0V14H60v38a10 10 0 0 1-20 0V14Z" fill="currentColor"/><path d="M20 30h22M58 30h22" stroke="var(--cut,#0b0e0f)" stroke-width="5"/>',
+claw:'<g fill="currentColor"><path d="M50 54C66 54 80 74 74 86 68 96 58 86 50 86S32 96 26 86C20 74 34 54 50 54Z"/><ellipse cx="21" cy="52" rx="9" ry="12" transform="rotate(-28 21 52)"/><ellipse cx="50" cy="39" rx="9.5" ry="12"/><ellipse cx="79" cy="52" rx="9" ry="12" transform="rotate(28 79 52)"/><path d="M13 38Q2 22 10 10 12 24 21 35ZM45 25Q43 10 55 2 51 14 55 25ZM79 35Q88 24 90 10 98 22 87 38Z"/></g>',
+minus:'<text x="50" y="70" text-anchor="middle" font-size="58" font-weight="900" font-family="Georgia,serif" fill="currentColor">−1</text>'};
+const ic=k=>`<svg class="ic" viewBox="0 0 100 100" aria-hidden="true">${ICON[k]}</svg>`;
+const tile=k=>{const v=VAL[k],dark=k[0]==='g'||k[1]==='g',red=k[0]==='r';return `<span class="tl ${dark?'g':'v'}${red?' rd':''}">${ic(dark?'scorpion':'feather')}<em>${ic(v[0]==='+'?'gain':'loss')}${v.slice(1)}</em></span>`};
+const tok=(k,hl)=>{const [cl,,i]=CLS[k];return `<span class="tok ${cl}${hl?' hl':''}">${ic(i)}</span>`};
+function backArt(a){
+  const pt=(r,d)=>[(100+r*Math.cos(d*Math.PI/180)).toFixed(1),(100+r*Math.sin(d*Math.PI/180)).toFixed(1)];
+  let rays='';for(let i=0;i<48;i++){const d=i*7.5,[x,y]=pt(80,d),[u,v]=pt(i%4?86:96,d);rays+=`M${x} ${y}L${u} ${v}`}
+  const star=(x,y,r)=>`M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z`;
+  const orbs=[0,1,2].map(i=>{const [x,y]=pt(66,-90+i*120);return `<circle cx="${x}" cy="${y}" r="6" fill="${i<=a?'#c29d58':'#1f3d36'}" stroke="#c29d58" stroke-width="1.5"/>`}).join('');
+  return `<svg class="art" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#c29d58" stroke-width="1.2"><path d="${rays}"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="66" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="46"/><ellipse cx="100" cy="100" rx="76" ry="26" transform="rotate(30 100 100)" opacity=".5"/><ellipse cx="100" cy="100" rx="76" ry="26" transform="rotate(-30 100 100)" opacity=".5"/></g><circle cx="100" cy="100" r="34" fill="#c29d58"/><circle cx="114" cy="90" r="29" fill="#1f3d36"/><path d="${star(111,93,17)}${star(125,112,6)}${star(105,73,5)}" fill="#ebe5d6"/>${orbs}</svg>`}
+let lang='en';try{lang=localStorage.getItem('sof-lang')||((navigator.language||'').startsWith('th')?'th':'en')}catch(e){}
+const GL={en:{t:'GUIDE',sym:['+1 Renown','−1 Renown','Abyss','Smite','Switch','Steal','Penance Servant','Vesper Servant','Hadria’s Servant','Lose a point'],
+turn:'On your turn',one:'Take 1 of these actions:',acts:['Place a Demigod.','Place a Servant.','Use a God Power.'],end:'End game scoring',
+sc:['Score the difference in renown of your demigods, or the renown they share.','Demigods guessed: 2 correct = 3 points, 1 = 0 points, 0 = −1 point.','Lose a point for each god power used.']},
+th:{t:'คู่มือ',sym:['ชื่อเสียง +1','ชื่อเสียง −1','เหวลึก','ลงทัณฑ์','สลับ','ขโมย','ผู้รับใช้ Penance','ผู้รับใช้ Vesper','ผู้รับใช้ฮาเดรีย','เสียแต้ม'],
+turn:'ตาของคุณ',one:'เลือก 1 แอ็คชันต่อไปนี้:',acts:['วางครึ่งเทพ','วางผู้รับใช้','ใช้พลังเทพ'],end:'การนับคะแนนท้ายเกม',
+sc:['ได้คะแนนเท่ากับผลต่างชื่อเสียงของครึ่งเทพทั้งสอง หรือเท่ากับชื่อเสียงที่อยู่ร่วมกัน','เดาครึ่งเทพ: ถูก 2 = 3 คะแนน, ถูก 1 = 0, ถูก 0 = −1','เสีย 1 คะแนนต่อพลังเทพที่ใช้ไปแต่ละอัน']}};
+function guideHTML(){const g=GL[lang];
+  const sy=[['gain'],['loss'],['abyss','ab'],['smite','sm'],['swap','sm'],['steal','sm'],['scorpion','pe'],['feather','ve'],['claw','ha'],['minus','sm']];
+  const head=`<header>${ic('abyss')}<h3>${g.t}</h3>${ic('abyss')}</header>`;
+  return `<div class="gc"><div class="gin">${head}<ul class="syms">${sy.map(([i,c],n)=>`<li><span class="tok ${c||'plain'}">${ic(i)}</span><b>${g.sym[n]}</b></li>`).join('')}</ul></div></div>
+  <div class="gc"><div class="gin">${head}<h4>${g.turn}</h4><p>${g.one}</p><ul class="acts">${g.acts.map(x=>`<li>${x}</li>`).join('')}</ul><h4>${g.end}</h4><ol>${g.sc.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`}
+const T={en:{title:'Scales of Fate — Age Setup',nw:'New Game',rules:'Rules',guide:'Guide',close:'Close',cancel:'Cancel',ok:'Confirm',ndt:'Start a new game?',ndp:'This reshuffles all three ages and flips every card back over.',hint:'Tap to flip',stR:'RULES',stG:'GUIDE',gnote:'',age:a=>'Age '+ROMAN[a],flip:a=>`Age ${ROMAN[a]} card — click to flip`,back:a=>`Age ${ROMAN[a]} card back`,tile:'Tile',rtile:'Red tile',gps:'God powers',lang:'Language'},
+th:{title:'Scales of Fate — ตั้งค่าแต่ละยุค',nw:'เกมใหม่',rules:'กติกา',guide:'คู่มือ',close:'ปิด',cancel:'ยกเลิก',ok:'ยืนยัน',ndt:'เริ่มเกมใหม่หรือไม่?',ndp:'การเริ่มใหม่จะสุ่มทั้งสามยุคใหม่ และพลิกการ์ดทุกใบกลับด้านหลัง',hint:'แตะเพื่อพลิก',stR:'กติกา',stG:'คู่มือ',gnote:'หมายเหตุ: ภาพคู่มือเป็นภาษาอังกฤษตามต้นฉบับ',age:a=>'ยุคที่ '+(a+1),flip:a=>`การ์ดยุคที่ ${a+1} — คลิกเพื่อพลิก`,back:a=>`ด้านหลังการ์ดยุคที่ ${a+1}`,tile:'แผ่น',rtile:'แผ่นสีแดง',gps:'พลังเทพ',lang:'ภาษา'}};
+const CTH=[[['ผู้ถูกลืม','ครึ่งเทพที่อยู่นอกเกม'],['ผู้ตื่นรู้','ครึ่งเทพที่มีชื่อเสียง 8 ถึง 10'],['ผู้ตกต่ำ','ครึ่งเทพที่มีชื่อเสียง 4 ถึง 6']],[['ผู้สูงส่ง','ครึ่งเทพที่มีชื่อเสียงเกิน 10'],['ผู้ไร้ตัวตน','ครึ่งเทพที่มีชื่อเสียง 7'],['ผู้ท้าทาย','ครึ่งเทพที่อยู่บนแผ่นแอ็คชันที่ไฮไลต์']],[['ผู้รู้แจ้ง','ครึ่งเทพที่แตะแผ่นโบนัส'],['ผู้ได้รับพร','ครึ่งเทพที่อยู่บนแผ่นแอ็คชันที่ไฮไลต์'],['ผู้ถูกทอดทิ้ง','ครึ่งเทพที่อยู่ในห้วงเหวลึก']]];
+const ROMAN=['I','II','III'];
+const POS=['top left','top','top right','left','center','right','bottom left','bottom','bottom right'];
+const CARDS=[
+[{n:'The Forgotten',t:'Demis out of play.',red:3,img:'485E'},{n:'The Awakened',t:'Demis at 8 to 10 Renown.',red:7,img:'9D26'},{n:'The Fallen',t:'Demis at 4 to 6 Renown.',red:1,img:'BC9B'}],
+[{n:'The Exalted',t:'Demis over 10 Renown.',red:8,img:'2510'},{n:'The Unseen',t:'Demis at 7 Renown.',red:4,img:'8EAB'},{n:'The Defiant',t:'Demis on highlighted action tokens.',red:6,img:'C122'}],
+[{n:'The Enlightened',t:'Demis touching the bonus tile.',red:5,img:'5F26'},{n:'The Blessed',t:'Demis on highlighted action tokens.',red:9,img:'92C9'},{n:'The Forsaken',t:'Demis in the Abyss.',red:2,img:'DE74'}]];
+const TOKENS=[['Scorpion','Feathers','Hadria','Abyss','Smite'],['Scorpion','Feathers','Hadria ×2','Abyss','Smite'],['Scorpion','Feathers','Hadria ×2','Abyss','Smite ×2']];
+const TOKN=[5,6,7];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function deal(){
+  const picks=[0,1,2].map(()=>Math.random()*3|0);
+  const reds=shuf(['rg3','rgm','rv3','rvm']);
+  const tan=shuf(['g1','g2','gm','gm','v1','v2','vm','vm']).map((k,i)=>({k,id:i,up:false}));
+  tan[Math.random()*8|0].up=true;
+  const boards=[];let prev=null,b=null;
+  for(let a=0;a<3;a++){
+    const r=CARDS[a][picks[a]].red-1;
+    if(a===0){b=Array(9);let n=0;for(let i=0;i<9;i++)b[i]=i===r?null:tan[n++];}
+    else{b=boards[a-1].cells.slice();b[prev]=b[r];}
+    b[r]={k:reds[a],red:true};
+    boards.push({cells:b.slice(),red:r,from:prev});prev=r;b=b.slice();
+  }
+  return{picks,boards};
+}
+let G,flipped=[false,false,false];
+try{const s=JSON.parse(localStorage.getItem('sof-setup')||'null');if(s&&s.G&&s.G.boards&&s.G.boards.length===3){G=s.G;flipped=s.f||flipped}}catch(e){}
+if(!G)G=deal();
+function save(){try{localStorage.setItem('sof-setup',JSON.stringify({G,f:flipped}))}catch(e){}}
+const LX=[185.75,189.75],LY=[406.94,189],TS=141;
+const TOK={'485E':{ab:'B5',sc:'B3',fe:'E2',h1:'E4',s1:'B1'},'9D26':{ab:'E4',sc:'A2',fe:'B3',h1:'B5',s1:'D1'},'BC9B':{ab:'B1',sc:'D5',fe:'C4',h1:'E2',s1:'A4'},'2510':{ab:'E4',sc:'A2',fe:'B1',h1:'B5',h2:'E2',s1:'C4'},'8EAB':{ab:'A4',sc:'C4',fe:'D3',h1:'D5',h2:'E2',s1:'B1'},'C122':{ab:'A2',sc:'E4',fe:'D5',h1:'B5',h2:'E2',s1:'C2',hl:['B5','E2']},'5F26':{ab:'C4',sc:'A4',fe:'B3',h1:'D1',h2:'D3',s1:'A2',s2:'D5'},'92C9':{ab:'A4',sc:'A2',fe:'E4',h1:'C2',h2:'E2',s1:'D3',s2:'D5',hl:['A2','E4']},'DE74':{ab:'D5',sc:'B1',fe:'A2',h1:'E2',h2:'E4',s1:'A4',s2:'C4'}};
+const MOD={'2510':[1,2],'485E':[2,1],'5F26':[2,2],'8EAB':[1,2],'92C9':[2,2],'9D26':[2,1],'BC9B':[2,1],'C122':[1,2],'DE74':[2,2]};
+const VAL={g1:'+1',g2:'+2',gm:'−1',v1:'+1',v2:'+2',vm:'−1',rg3:'+3',rgm:'−2',rv3:'+3',rvm:'−2'};
+const CLS={ab:['ab','Ab','abyss'],sc:['pe','Pe','scorpion'],fe:['ve','Ve','feather'],h1:['ha','Ha','claw'],h2:['ha','Ha','claw'],s1:['sm','Sm','smite'],s2:['sm','Sm','smite']};
+function boardHTML(bd,tk){
+  const at={};for(const k in tk)if(k!=='hl')at[tk[k]]=k;let h='';
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){const id='ABCDE'[r]+(c+1),q=r%2===0&&c%2===0;let x='',cls=q?' slot':'';
+    if(q){const t=bd.cells[(r/2)*3+c/2];x=tile(t.k);cls+=t.red?' special':''}
+    else if(at[id])x=tok(at[id],tk.hl&&tk.hl.includes(id));
+    h+=`<div class="bc${cls}">${x}</div>`}
+  return h}
+// tiles start a few ms apart and overlap: quests in random order, then the special quest, then action tiles
+function place(sec){
+  sec.classList.remove('placing');void sec.offsetWidth;
+  const q=shuf([...sec.querySelectorAll('.slot:not(.special)>*')]),sp=[...sec.querySelectorAll('.special>*')],ac=shuf([...sec.querySelectorAll('.tok')]);
+  [...q,...sp,...ac].forEach((el,i)=>el.style.setProperty('--d',(0.7+i*0.05)+'s'));
+  sec.classList.add('placing')}
+function colHTML(a){
+  const c=CARDS[a][G.picks[a]],bd=G.boards[a],L=T[lang],th=lang==='th'?CTH[a][G.picks[a]]:null,n=th?th[0]:c.n,q=th?th[1]:c.t,m=MOD[c.img];
+  const hd=`<small>${L.age(a)} · ${n}</small><p>${q}</p>`;
+  return `<section class="age${flipped[a]?' flipped':''}" data-a="${a}">
+  <div class="txt top">${hd}</div>
+  <div class="mid"><div class="card"><button aria-pressed="${flipped[a]}" aria-label="${L.flip(a)}"><div class="inner">
+    <div class="face bk">${backArt(a)}<b>${L.age(a)}</b><div class="hint">${L.hint}</div></div>
+    <div class="face front fr"><div class="fh"><small>${L.age(a)}</small><b>${n}</b><span>${q}</span></div><div class="bd">${boardHTML(bd,TOK[c.img])}</div><div class="fm"><span>−${m[0]}</span><span>◀${ic("abyss")}▶</span><span>+${m[1]}</span></div></div></div></button></div></div>
+  <div class="txt bottom">${hd}</div></section>`}
+function render(){document.getElementById('ages').innerHTML=[0,1,2].map(colHTML).join('')}
+document.getElementById('ages').addEventListener('click',e=>{
+  const btn=e.target.closest('.card button');if(!btn)return;
+  const s=btn.closest('.age'),a=+s.dataset.a;flipped[a]=!flipped[a];
+  s.classList.toggle('flipped',flipped[a]);if(flipped[a])place(s);else s.classList.remove('placing');btn.setAttribute('aria-pressed',flipped[a]);save()});
+const $=id=>document.getElementById(id);
+const dlg=$('dialog'),sheet=$('sheet'),gs=$('gscrim');
+$('newBtn').onclick=()=>{dlg.classList.add('on');$('yes').focus()};
+$('no').onclick=()=>dlg.classList.remove('on');
+dlg.onclick=e=>{if(e.target===dlg)dlg.classList.remove('on')};
+$('yes').onclick=()=>{dlg.classList.remove('on');G=deal();flipped=[false,false,false];save();render();$('ages').scrollTo({left:0,top:0,behavior:'smooth'})};
+function guide(on){if(!on)sheetKind=null;sheet.classList.toggle('on',on);gs.classList.toggle('on',on)}
+$('guideBtn').onclick=()=>openSheet('guide');$('rulesBtn').onclick=()=>openSheet('rules');$('gclose').onclick=()=>guide(false);gs.onclick=()=>guide(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){gp(false);guide(false);dlg.classList.remove('on')}});
+$('gclose').addEventListener('click',()=>{sheetKind=null});gs.addEventListener('click',()=>{sheetKind=null});
+const GPW={en:[['smite','Smite','God Power','Send any demigod to the Abyss, including one already on an action tile. If you do, flip that action tile over: you may place a new demigod there later, but cannot use that action.'],['switch','Switch','God Power','Switch the position of any 2 demigods, from anywhere: off the board, on an action tile, or in the Abyss.'],['steal','Steal','God Power','Take an unused Servant token from your opponent. You can use it on a future turn this Age.'],['pen','God Power Penalty','−1','When you use a god power, flip its token face down in front of you; it is gone for the rest of the game. It costs you a turn, and each god power you use is a −1 point penalty at the end of the game.']],th:[['smite','ลงทัณฑ์ (Smite)','พลังเทพ','ส่งครึ่งเทพตัวใดก็ได้ลงเหวลึก แม้ตัวที่อยู่บนแผ่นแอ็คชันแล้วก็ตาม หากทำเช่นนั้น ให้พลิกแผ่นแอ็คชันของมันคว่ำ คุณยังวางครึ่งเทพตัวใหม่ตรงนั้นได้ในภายหลัง แต่ใช้แอ็คชันนั้นไม่ได้'],['switch','สลับ (Switch)','พลังเทพ','สลับตำแหน่งครึ่งเทพ 2 ตัวใดก็ได้ จากที่ใดก็ได้: นอกกระดาน บนแผ่นแอ็คชัน หรือในเหวลึก'],['steal','ขโมย (Steal)','พลังเทพ','ขโมยเหรียญผู้รับใช้ที่ยังไม่ได้ใช้จากคู่ต่อสู้ คุณใช้ได้ในตาถัดไปของยุคนี้'],['pen','บทลงโทษพลังเทพ','−1','เมื่อใช้พลังเทพ ให้พลิกเหรียญคว่ำไว้ตรงหน้า เหรียญนั้นใช้ไม่ได้อีกตลอดเกม พลังเทพใช้เวลา 1 ตา และพลังเทพแต่ละอันที่ใช้จะทำให้เสีย 1 คะแนนเมื่อจบเกม']]};
+const SH={en:['Smite','Switch','Steal','−1'],th:['ลงทัณฑ์','สลับ','ขโมย','−1']};
+function renderGP(){$('gpt').innerHTML=GPW[lang].map(([k,h],i)=>`<button class="gpt" data-i="${i}" aria-expanded="false" aria-controls="gp" aria-label="${h}">${ic(['smite','swap','steal','minus'][i])}<span>${i<3?SH[lang][i]:''}</span></button>`).join('')}
+let gpi=-1;
+function gp(on,i){if(!on||i===gpi){gpi=-1;$('gp').classList.remove('on')}else{gpi=i;const p=GPW[lang][i];$('gp').innerHTML=`<h4>${p[1]}</h4><p>${p[3]}</p>`;$('gp').classList.add('on')}
+  document.querySelectorAll('.gpt').forEach((b,j)=>b.setAttribute('aria-expanded',j===gpi))}
+$('gpt').addEventListener('click',e=>{const b=e.target.closest('.gpt');if(!b)return;e.stopPropagation();gp(true,+b.dataset.i)});
+document.addEventListener('click',e=>{if(!e.target.closest('#gp'))gp(false)});
+const RR={en:[
+['Overview','Setup',`<p><b>A.</b> Put the board between both players. <b>B.</b> Put the Abyss marker on the middle circular slot above the Abyss. <b>C.</b> Sort the Age cards into 3 decks by their backs and shuffle each. Draw an Age 1 card and place it on the board. <b>D.</b> Shuffle the quest tokens into 2 face-down piles by back; red backs are special quests. <b>E.</b> Put all demigod renown markers on the “7” spot of the renown track. <b>F.</b> Keep the demigod markers, Servant tokens and the 3 god power tokens next to the board. <b>G.</b> Shuffle both demigod decks (one per player) and deal 2 cards to each player, kept hidden. <b>H.</b> Give each player a score pad and pencil. <b>I.</b> Pick a starting player at random and give them the first player marker.</p><p><b>J.</b> Place quest tokens on the board at random as the current Age card shows: 8 regular quests and 1 special quest, then flip them face up. <b>K.</b> Place the action tiles as the Age 1 card shows; set the unused ones aside.</p>`],
+['Overview','Cards & Tokens',`<h4>Age card</h4><p><b>Criteria:</b> at the end of an Age, players say “yes” or “no” on whether any of their demigods fit it. <b>Special quest icon:</b> where red-backed quests go. <b>Action tiles:</b> where to place action tiles. <b>Abyss modifier:</b> one of 2 outcomes for demigods in the Abyss.</p><h4>Quest tokens</h4><p>Circles mark normal quests and triangles mark special quests. Scorpion (dark) and feather (light) symbols are targets for Servants. Penance targets scorpion quests, Vesper targets feather quests, and Hadria’s Servants target the quests they touch. A sickle is a renown loss and an omega is a renown gain for demigods the Servant targets.</p>`],
+['Overview','Age Overview',`<p>The game runs over 3 Ages. In each Age, players place demigods on available action tiles. Placing a demigod lets you send another demigod to the Abyss, set the Abyss’s end-of-Age result, or gain a Servant. Each placement also puts a demigod next to 2 quest tokens, so Servants can send it up or down the renown track.</p><p>The Age ends when all action tiles are filled and all Servants are placed.</p>`],
+['Gameplay','Your Turn',`<p>Take 1 of these actions:</p><p><b>A. Place a Demigod.</b> Take any demigod off the board, put it on any open action tile, and take that action immediately.</p><p><b>B. Place a Servant.</b> Only if you gained a Servant on an earlier turn this Age. Put it on any open slot along the outer edge of the quests and score the demigod(s) it targets immediately.</p><p><b>C. Use a God Power.</b> Take any of the 3 god power tokens and do its action immediately.</p>`],
+['Gameplay','Actions',`<p><b>I. Smite.</b> Take any demigod not yet placed on the board and put it directly in the Abyss. If all demigods are placed, you can’t take this action.</p><p><b>II. Abyss Fate.</b> Move the Abyss marker left or right, deciding the fate of everyone in the Abyss at the end of the Age.</p><p><b>III. Penance Servant.</b> Take the Penance token and keep it in front of you for a later turn this Age.</p><p><b>IV. Vesper Servant.</b> Take the Vesper token and keep it in front of you for a later turn this Age.</p><p><b>V. Hadria’s Servants.</b> Take 1 Hadria’s Servant token and keep it in front of you for a later turn this Age.</p>`],
+['Gameplay','Servants',`<p>Servants are the main way to change a demigod’s renown. Place a Servant you collected earlier this Age on an open space along the outer edge of the quests, then score the quests it affects.</p><p><b>Penance</b> targets every scorpion (dark) quest in the row or column it sits beside. <b>Vesper</b> targets every feather (light) quest in its row or column. Demigods next to those quests gain or lose renown by the values shown, and one demigod can be affected by several quests at once. <b>Hadria’s Servants</b> affect only the quest they directly touch, dark or light.</p><h4>Renown limits</h4><p>Renown can’t go above 14 or below 0. A demigod at 14 that would gain 3 and lose 1 stays at 14.</p>`],
+['Gameplay','God Powers',`<p>3 god powers are available at the start of the game.</p><p><b>Smite.</b> Send any demigod to the Abyss, even one already on an action tile. If you do, flip that action tile over: you can place a new demigod there later but can’t use that action.</p><p><b>Switch.</b> Swap the positions of any 2 demigods, from anywhere: off the board, on an action tile, or in the Abyss.</p><p><b>Steal.</b> Take an unused Servant token from your opponent. You can use it on a future turn this Age.</p><h4>God power penalty</h4><p>Flip the token you used face down in front of you; it is unavailable for the rest of the game. A god power costs a turn, and each one used is a −1 point penalty at the end of the game for the player who used it.</p>`],
+['Gameplay','Ending an Age',`<p>An Age ends when all action tiles are filled and all Servants are placed. One player may take several actions in a row, but the other player may play a god power in between if any are available.</p><p>Then, in order: <b>A.</b> Score the demigods in the Abyss according to the Abyss marker, gaining or losing renown. <b>B.</b> Both players say “yes” or “no” on whether any of their assigned demigods fit the criteria at the top of the Age card (for example, “Demis at 4 to 6 renown”). This gives clues to your opponent’s demigods; note them on your demigod pad.</p>`],
+['Gameplay','New Age',`<p><b>A.</b> Discard the current Age card and replace it with one from the next Age. <b>B.</b> Reset the Abyss marker. <b>C.</b> Remove all action tiles, Servant tokens and demigods from the board. <b>D.</b> Discard the current special quest (red back). Draw a new one and place it on the space the new Age card shows. If that displaces a normal quest, put it on the open slot the previous special quest used. <b>E.</b> Place the new action tiles as the new Age card shows. <b>F.</b> Pass the first player marker.</p>`],
+['Gameplay','End of Game',`<p>The game ends once Age 3 is complete, including the Abyss scoring and the “yes” or “no” announcement for the Age 3 card.</p><h4>Final guess and reveal</h4><p>Check 2 boxes at the bottom of your demigod pad for the 2 demigods you think your opponent drew at the start. Both players reveal their guesses, then their demigod cards.</p>`],
+['Gameplay','Scoring',`<h4>I. Demigods</h4><p>On different renown spaces: score the difference between their renown. On the same space: score that space’s renown.</p><h4>II. Final guess</h4><p>2 correct = <b>3 points</b>, 1 correct = <b>0 points</b>, 0 correct = <b>−1 point</b>.</p><h4>III. God power penalty</h4><p>Lose 1 point for every god power you used.</p><h4>Winner</h4><p>Most points wins. Ties go to whoever guessed more demigods correctly, then whoever used fewer god powers, then whoever holds the 1st player token.</p>`]],th:[['ภาพรวม','การตั้งค่า',`<p><b>A.</b> วางกระดานไว้ระหว่างผู้เล่นทั้งสองคน <b>B.</b> วางเครื่องหมายอบิสบนช่องวงกลมตรงกลางเหนือเหวลึก <b>C.</b> แยกการ์ดยุคเป็น 3 กองตามด้านหลังการ์ด แล้วสับแต่ละกองแยกกัน จั่วการ์ดยุค 1 หนึ่งใบวางบนกระดาน <b>D.</b> สับเหรียญเควสต์แล้วแยกเป็น 2 กองคว่ำหน้าตามด้านหลัง ด้านหลังสีแดงคือเควสต์พิเศษ <b>E.</b> วางเครื่องหมายชื่อเสียงของครึ่งเทพทุกตัวไว้ที่ช่อง “7” บนแถบชื่อเสียง <b>F.</b> วางเครื่องหมายครึ่งเทพ เหรียญผู้รับใช้ และเหรียญพลังเทพ 3 อัน ไว้ข้างกระดาน <b>G.</b> สับกองการ์ดครึ่งเทพทั้งสองกอง (กองละหนึ่งสำหรับผู้เล่นแต่ละคน) แจกให้ผู้เล่นคนละ 2 ใบ ห้ามให้อีกฝ่ายเห็น <b>H.</b> แจกใบคะแนนและดินสอให้ผู้เล่นคนละชุด <b>I.</b> สุ่มผู้เล่นคนแรก และมอบเครื่องหมายผู้เล่นคนแรกให้</p><p><b>J.</b> วางเหรียญเควสต์บนกระดานแบบสุ่มตามที่การ์ดยุคปัจจุบันแสดง โดยเป็นเควสต์ธรรมดา 8 อันและเควสต์พิเศษ 1 อัน แล้วพลิกให้หงายหน้า <b>K.</b> วางแผ่นแอ็คชันบนกระดานตามการ์ดยุค 1 แผ่นที่ไม่ได้ใช้ให้เก็บไว้ข้างๆ</p>`],
+['ภาพรวม','การ์ดและเหรียญ',`<h4>การ์ดยุค</h4><p><b>เงื่อนไข:</b> เมื่อจบยุค ผู้เล่นประกาศว่า “ใช่” หรือ “ไม่ใช่” ว่ามีครึ่งเทพของตนตรงตามเงื่อนไขหรือไม่ <b>สัญลักษณ์เควสต์พิเศษ:</b> ตำแหน่งที่วางเควสต์ด้านหลังสีแดง <b>แผ่นแอ็คชัน:</b> ตำแหน่งที่วางแผ่นแอ็คชัน <b>ตัวปรับอบิส:</b> ผลลัพธ์หนึ่งในสองแบบสำหรับครึ่งเทพในเหวลึก</p><h4>เหรียญเควสต์</h4><p>วงกลมหมายถึงเควสต์ธรรมดา และสามเหลี่ยมหมายถึงเควสต์พิเศษ สัญลักษณ์แมงป่อง (สีเข้ม) และขนนก (สีอ่อน) คือเป้าหมายของผู้รับใช้ Penance เล็งเควสต์แมงป่อง Vesper เล็งเควสต์ขนนก ส่วนผู้รับใช้ของฮาเดรียเล็งเควสต์ที่ตัวเองสัมผัสอยู่ เคียวหมายถึงชื่อเสียงลดลง และโอเมก้าหมายถึงชื่อเสียงเพิ่มขึ้น สำหรับครึ่งเทพที่ถูกผู้รับใช้เล็ง</p>`],
+['ภาพรวม','ภาพรวมยุค',`<p>เกมแบ่งเป็น 3 ยุค ในแต่ละยุค ผู้เล่นจะวางครึ่งเทพลงบนแผ่นแอ็คชันที่ว่างอยู่ การวางครึ่งเทพช่วยให้คุณส่งครึ่งเทพตัวอื่นลงเหวลึก กำหนดผลลัพธ์ของเหวลึกเมื่อจบยุค หรือได้รับผู้รับใช้ นอกจากนี้ การวางแต่ละครั้งยังทำให้ครึ่งเทพอยู่ติดกับเควสต์ 2 อัน ซึ่งผู้รับใช้สามารถส่งให้ขึ้นหรือลงบนแถบชื่อเสียงได้</p><p>ยุคจะจบเมื่อแผ่นแอ็คชันทุกแผ่นถูกใช้ครบ และผู้รับใช้ทุกตัวถูกวางแล้ว</p>`],
+['การเล่น','ตาของคุณ',`<p>เลือก 1 แอ็คชันต่อไปนี้:</p><p><b>A. วางครึ่งเทพ</b> เลือกครึ่งเทพที่อยู่นอกกระดาน 1 ตัว วางบนแผ่นแอ็คชันที่ว่าง แล้วทำแอ็คชันนั้นทันที</p><p><b>B. วางผู้รับใช้</b> ทำได้เมื่อคุณได้ผู้รับใช้มาจากตาก่อนหน้าในยุคนี้เท่านั้น วางเหรียญไว้ที่ช่องว่างใดก็ได้ตามขอบด้านนอกของเควสต์ และคิดคะแนนให้ครึ่งเทพที่ถูกเล็งทันที</p><p><b>C. ใช้พลังเทพ</b> หยิบเหรียญพลังเทพอันใดอันหนึ่งจาก 3 อัน แล้วทำตามผลทันที</p>`],
+['การเล่น','แอ็คชัน',`<p><b>I. ลงทัณฑ์ (Smite)</b> เลือกครึ่งเทพที่ยังไม่ได้วางบนกระดาน 1 ตัว แล้วส่งลงเหวลึกโดยตรง หากวางครึ่งเทพครบทุกตัวแล้ว จะทำแอ็คชันนี้ไม่ได้</p><p><b>II. ชะตาแห่งเหวลึก (Abyss Fate)</b> เลื่อนเครื่องหมายอบิสไปทางซ้ายหรือขวา เพื่อกำหนดชะตาของทุกตัวในเหวลึกเมื่อจบยุค</p><p><b>III. ผู้รับใช้ Penance</b> หยิบเหรียญ Penance มาวางตรงหน้า เพื่อใช้ในตาถัดไปของยุคนี้</p><p><b>IV. ผู้รับใช้ Vesper</b> หยิบเหรียญ Vesper มาวางตรงหน้า เพื่อใช้ในตาถัดไปของยุคนี้</p><p><b>V. ผู้รับใช้ของฮาเดรีย</b> หยิบเหรียญผู้รับใช้ของฮาเดรีย 1 อันมาวางตรงหน้า เพื่อใช้ในตาถัดไปของยุคนี้</p>`],
+['การเล่น','ผู้รับใช้',`<p>ผู้รับใช้คือวิธีหลักในการเปลี่ยนชื่อเสียงของครึ่งเทพ วางผู้รับใช้ที่สะสมไว้ก่อนหน้าในยุคนี้ลงบนช่องว่างตามขอบด้านนอกของเควสต์ แล้วคิดคะแนนเควสต์ที่ได้รับผลกระทบ</p><p><b>Penance</b> เล็งเควสต์แมงป่อง (สีเข้ม) ทุกอันในแถวหรือคอลัมน์ที่มันวางอยู่ข้างๆ <b>Vesper</b> เล็งเควสต์ขนนก (สีอ่อน) ทุกอันในแถวหรือคอลัมน์ของมัน ครึ่งเทพที่อยู่ติดเควสต์เหล่านั้นจะได้หรือเสียชื่อเสียงตามค่าที่แสดง และครึ่งเทพ 1 ตัวอาจได้รับผลจากหลายเควสต์พร้อมกัน <b>ผู้รับใช้ของฮาเดรีย</b> มีผลเฉพาะเควสต์ที่มันสัมผัสโดยตรง ไม่ว่าจะสีเข้มหรือสีอ่อน</p><h4>ขีดจำกัดชื่อเสียง</h4><p>ชื่อเสียงไม่เกิน 14 และไม่ต่ำกว่า 0 เช่น ครึ่งเทพที่มี 14 แล้วจะได้ +3 และ −1 จะยังคงอยู่ที่ 14</p>`],
+['การเล่น','พลังเทพ',`<p>เริ่มเกมมีพลังเทพ 3 อย่าง</p><p><b>ลงทัณฑ์ (Smite)</b> ส่งครึ่งเทพตัวใดก็ได้ลงเหวลึก แม้ตัวที่อยู่บนแผ่นแอ็คชันแล้วก็ตาม หากทำเช่นนั้น ให้พลิกแผ่นแอ็คชันของมันคว่ำ คุณยังวางครึ่งเทพตัวใหม่ตรงนั้นได้ในภายหลัง แต่ใช้แอ็คชันนั้นไม่ได้</p><p><b>สลับ (Switch)</b> สลับตำแหน่งครึ่งเทพ 2 ตัวใดก็ได้ จากที่ใดก็ได้: นอกกระดาน บนแผ่นแอ็คชัน หรือในเหวลึก</p><p><b>ขโมย (Steal)</b> ขโมยเหรียญผู้รับใช้ที่ยังไม่ได้ใช้จากคู่ต่อสู้ คุณใช้ได้ในตาถัดไปของยุคนี้</p><h4>บทลงโทษพลังเทพ</h4><p>พลิกเหรียญที่ใช้แล้วคว่ำไว้ตรงหน้า เหรียญนั้นใช้ไม่ได้อีกตลอดเกม พลังเทพใช้เวลา 1 ตา และพลังเทพแต่ละอันที่ใช้จะทำให้ผู้ใช้เสีย 1 คะแนนเมื่อจบเกม</p>`],
+['การเล่น','จบยุค',`<p>ยุคจะจบเมื่อแผ่นแอ็คชันทุกแผ่นถูกใช้ครบ และผู้รับใช้ทุกตัวถูกวางแล้ว ผู้เล่นคนหนึ่งอาจทำหลายแอ็คชันติดกัน แต่อีกฝ่ายสามารถใช้พลังเทพคั่นระหว่างนั้นได้ หากยังมีเหลืออยู่</p><p>จากนั้นทำตามลำดับ: <b>A.</b> คิดคะแนนครึ่งเทพในเหวลึกตามเครื่องหมายอบิส โดยเพิ่มหรือลดชื่อเสียง <b>B.</b> ผู้เล่นทั้งสองประกาศ “ใช่” หรือ “ไม่ใช่” ว่ามีครึ่งเทพที่ตนได้รับมอบหมายตรงตามเงื่อนไขบนการ์ดยุคหรือไม่ (เช่น “ครึ่งเทพที่มีชื่อเสียง 4 ถึง 6”) ข้อมูลนี้ช่วยให้เดาครึ่งเทพของคู่ต่อสู้ได้ จดไว้ในใบครึ่งเทพของคุณ</p>`],
+['การเล่น','เริ่มยุคใหม่',`<p><b>A.</b> ทิ้งการ์ดยุคปัจจุบัน แล้วเปลี่ยนเป็นการ์ดจากยุคถัดไป 1 ใบ <b>B.</b> รีเซ็ตเครื่องหมายอบิส <b>C.</b> เก็บแผ่นแอ็คชัน เหรียญผู้รับใช้ และครึ่งเทพทั้งหมดออกจากกระดาน <b>D.</b> ทิ้งเควสต์พิเศษปัจจุบัน (ด้านหลังสีแดง) จั่วเควสต์พิเศษใหม่ แล้ววางในตำแหน่งที่การ์ดยุคใหม่ระบุ หากทำให้เควสต์ธรรมดาถูกแทนที่ ให้นำเควสต์นั้นไปวางบนช่องว่างที่เควสต์พิเศษอันก่อนเคยอยู่ <b>E.</b> วางแผ่นแอ็คชันใหม่ตามการ์ดยุคใหม่ <b>F.</b> ส่งเครื่องหมายผู้เล่นคนแรกให้อีกฝ่าย</p>`],
+['การเล่น','จบเกม',`<p>เกมจบเมื่อยุคที่ 3 เสร็จสิ้น รวมถึงการคิดคะแนนเหวลึกและการประกาศ “ใช่” หรือ “ไม่ใช่” ตามการ์ดยุค 3</p><h4>การเดาครั้งสุดท้ายและเปิดเผย</h4><p>ติ๊ก 2 ช่องที่ด้านล่างของใบครึ่งเทพ เพื่อระบุครึ่งเทพ 2 ตัวที่คุณคิดว่าคู่ต่อสู้จั่วได้ตอนเริ่มเกม ผู้เล่นทั้งสองเปิดเผยคำตอบ แล้วจึงเปิดการ์ดครึ่งเทพ</p>`],
+['การเล่น','การนับคะแนน',`<h4>I. ครึ่งเทพ</h4><p>หากอยู่คนละช่องบนแถบชื่อเสียง: ได้คะแนนเท่ากับผลต่างของชื่อเสียงในช่องที่ทั้งสองอยู่ หากอยู่ช่องเดียวกัน: ได้คะแนนเท่ากับชื่อเสียงของช่องนั้น</p><h4>II. การเดาครั้งสุดท้าย</h4><p>ถูก 2 ตัว = <b>3 คะแนน</b>, ถูก 1 ตัว = <b>0 คะแนน</b>, ถูก 0 ตัว = <b>−1 คะแนน</b></p><h4>III. บทลงโทษพลังเทพ</h4><p>เสีย 1 คะแนนต่อพลังเทพที่ใช้ไปทุกอัน</p><h4>ผู้ชนะ</h4><p>ผู้ที่มีคะแนนมากที่สุดชนะ หากเสมอ ผู้ที่เดาครึ่งเทพถูกมากกว่าชนะ ถ้ายังเสมอ ผู้ที่ใช้พลังเทพน้อยกว่าชนะ และถ้ายังเสมออีก ผู้ที่ถือเครื่องหมายผู้เล่นคนแรกชนะ</p>`]]};
+function rulesHTML(){let last='',tabs='';RR[lang].forEach((r,i)=>{if(r[0]!==last){tabs+=`<span class="ch">${r[0]}</span>`;last=r[0]}tabs+=`<button class="tab" data-r="${i}">${r[1]}</button>`});return`<nav class="tabs" role="tablist">${tabs}</nav><article class="rt" id="rt"></article>`}
+let rtab=0;
+function showRule(i){rtab=i;document.querySelectorAll('.tab').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});$('rt').innerHTML=`<h3>${RR[lang][i][1].toUpperCase()}</h3>`+RR[lang][i][2];$('gbody').scrollTop=0}
+let sheetKind=null;
+const AB={en:['About','This website is an unofficial fan-made tool that helps randomize gameplay for the board game Scales of Fate. Scales of Fate is designed by Max Anderson, Zac Dixon, and Austin Harrison, illustrated by Harry Conway, and published by IV Studio (IV Games). This project is not an official IV Studio product, nor is it affiliated with, endorsed by, or connected to IV Studio, its designers, artists, or publishers.','All trademarks, game elements, and intellectual property belong to their respective owners.'],
+th:['เกี่ยวกับ','เว็บไซต์นี้เป็นเครื่องมือที่แฟนเกมจัดทำขึ้นอย่างไม่เป็นทางการ เพื่อช่วยสุ่มการเล่นของบอร์ดเกม Scales of Fate ซึ่งออกแบบโดย Max Anderson, Zac Dixon และ Austin Harrison วาดภาพประกอบโดย Harry Conway และจัดจำหน่ายโดย IV Studio (IV Games) โปรเจกต์นี้ไม่ใช่ผลิตภัณฑ์อย่างเป็นทางการของ IV Studio และไม่มีความเกี่ยวข้อง ไม่ได้รับการรับรอง หรือเชื่อมโยงกับ IV Studio นักออกแบบ ศิลปิน หรือผู้จัดจำหน่ายแต่อย่างใด','เครื่องหมายการค้า องค์ประกอบของเกม และทรัพย์สินทางปัญญาทั้งหมดเป็นของเจ้าของแต่ละราย']};
+function openSheet(k){sheetKind=k;gp(false);const L=T[lang];$('stitle').textContent=k==='about'?AB[lang][0]:k==='rules'?L.stR:L.stG;sheet.setAttribute('aria-label',$('stitle').textContent);const g=$('gbody');g.classList.toggle('rules',k==='rules');
+  if(k==='rules'){g.innerHTML=rulesHTML();g.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)showRule(+b.dataset.r)};showRule(rtab)}
+  else if(k==='about')g.innerHTML=`<article class="rt about">${AB[lang].slice(1).map(p=>`<p>${p}</p>`).join('')}</article>`;
+  else g.innerHTML=guideHTML();
+  guide(true)}
+function applyLang(){const L=T[lang];document.documentElement.lang=lang;document.title=L.title;
+  $('newBtn').textContent=L.nw;$('rulesBtn').textContent=L.rules;$('guideBtn').textContent=L.guide;$('gclose').textContent=L.close;
+  $('no').textContent=L.cancel;$('yes').textContent=L.ok;$('dt').textContent=L.ndt;dlg.querySelector('p').textContent=L.ndp;$('gpt').setAttribute('aria-label',L.gps);$('lang').setAttribute('aria-label',L.lang);
+  $('langBtn').textContent=lang==='th'?'ไทย':'EN';$('langBtn').setAttribute('aria-label',lang==='th'?'ภาษาไทย แตะเพื่อเปลี่ยนเป็นภาษาอังกฤษ':'English. Switch to Thai');$('aboutBtn').setAttribute('aria-label',AB[lang][0]);
+  gp(false);renderGP();render();if(sheetKind)openSheet(sheetKind)}
+$('aboutBtn').onclick=()=>openSheet('about');
+$('langBtn').addEventListener('click',()=>{lang=lang==='en'?'th':'en';try{localStorage.setItem('sof-lang',lang)}catch(x){}applyLang()});
+applyLang();
+</script></body></html>
